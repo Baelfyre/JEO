@@ -45,6 +45,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test profile presentation
+        run: python -m unittest discover -s .github/tests -p "test_profile_presentation.py"
+
       - name: Validate pull request with public-safe fallbacks
         if: github.event_name == 'pull_request'
         env:
@@ -147,14 +150,19 @@ jobs:
                       if fallback.get(field) != value:
                           raise SystemExit(f"{repo} fallback must already reflect disclosure_override {field}")
 
-              name = fallback["project"]
+              view = dict(fallback)
+              presentation = project.get("presentation", {})
+              if not isinstance(presentation, dict) or not set(presentation).issubset({"name", "url", "summary", "status", "next"}):
+                  raise SystemExit(f"{repo} invalid presentation")
+              view.update({("project" if k == "name" else k): v for k, v in presentation.items()})
+              name = view["project"]
               if name not in readme:
                   raise SystemExit(f"README missing PIO-backed project: {name}")
-              if fallback["featured"] and html.escape(fallback["summary"]) not in featured_block:
+              if fallback["featured"] and html.escape(view["summary"]) not in featured_block:
                   raise SystemExit(f"Featured Projects is missing the PIO summary for: {name}")
-              if fallback["status"] not in readme:
+              if view["status"] not in readme:
                   raise SystemExit(f"README missing current status for: {name}")
-              if fallback["next"] not in readme:
+              if view["next"] not in readme:
                   raise SystemExit(f"README missing next direction for: {name}")
 
           forbidden_script_tokens = (

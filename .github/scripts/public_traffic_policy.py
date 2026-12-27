@@ -13,6 +13,13 @@ PROFILE_REPOSITORY = "Baelfyre/Baelfyre"
 POLICY_SCHEMA = "baelfyre.public-traffic-sources.v1"
 TRAFFIC_SCHEMA = "baelfyre.repository-traffic.v1"
 REPOSITORY_PATTERN = re.compile(r"^Baelfyre/[A-Za-z0-9_.-]+$")
+# Historical snapshots retain the repository name used before the rename.
+HISTORICAL_ALIASES = {"Baelfyre/Orchestra": "Baelfyre/Kaos"}
+
+
+def permitted_history_sources(permitted: tuple[str, ...]) -> set[str]:
+    return set(permitted) | {old for old, current in HISTORICAL_ALIASES.items() if current in permitted}
+
 
 
 def load_publication_policy() -> tuple[str, ...]:
@@ -54,7 +61,7 @@ def validate_published_dataset(data: dict, permitted: tuple[str, ...]) -> None:
     snapshots = data.get("snapshots")
     if not isinstance(snapshots, list):
         raise ValueError("repository traffic snapshots must be a list")
-    allowed = set(permitted)
+    allowed = permitted_history_sources(permitted)
     for snapshot in snapshots:
         if not isinstance(snapshot, dict):
             raise ValueError("repository traffic snapshot must be an object")

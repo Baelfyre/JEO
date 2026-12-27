@@ -14,7 +14,7 @@ import public_traffic_policy as privacy
 import verify_public_traffic
 
 PUBLIC = "Baelfyre/Baelfyre"
-OPEN = "Baelfyre/Orchestra"
+OPEN = "Baelfyre/Kaos"
 PRIVATE = "Baelfyre/UnlistedPrivate"
 
 
@@ -109,7 +109,7 @@ class TestPublicationBoundary(unittest.TestCase):
         self.assertIn(OPEN, svg)
         self.assertNotIn(PRIVATE, svg)
 
-    def test_featured_repository_stays_orchestra_when_profile_has_more_views(self):
+    def test_featured_repository_stays_kaos_when_profile_has_more_views(self):
         data = self.snapshot({
             PUBLIC: self.metrics(150),
             OPEN: self.metrics(15),
@@ -135,7 +135,7 @@ class TestPublicationBoundary(unittest.TestCase):
         generate_traffic_card.generate(self.data_path, output)
         svg = output.read_text(encoding="utf-8")
         self.assertIn(OPEN, svg)
-        self.assertIn("Awaiting first Orchestra traffic snapshot", svg)
+        self.assertIn("Awaiting first Kaos traffic snapshot", svg)
         self.assertNotIn("120 views - 5 unique visitors", svg)
         self.assertNotIn(PRIVATE, svg)
 
@@ -210,13 +210,24 @@ class TestPublicationBoundary(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_public_traffic.verify()
 
+    def test_renamed_repository_history_stays_public_only(self):
+        old = "Baelfyre/Orchestra"
+        data = self.snapshot({old: self.metrics(10)})
+        privacy.validate_published_dataset(data, (PUBLIC, OPEN))
+        with self.assertRaises(ValueError):
+            privacy.validate_published_dataset(data, (PUBLIC,))
+        self.assertEqual(generate_traffic_card.summarize(data["snapshots"][0])["featured"]["name"], OPEN)
+        both = self.snapshot({old: self.metrics(10), OPEN: self.metrics(20)})
+        summary = generate_traffic_card.summarize(both["snapshots"][0])
+        self.assertEqual(summary["total_views"], 20)
+
     def test_committed_public_snapshots_have_no_private_sources(self):
         root = Path(__file__).resolve().parents[2]
         data = json.loads((root / "analytics/repository-traffic.json").read_text(encoding="utf-8"))
         status = json.loads((root / "profile-status.json").read_text(encoding="utf-8"))
         policy_sources = set(json.loads((root / "analytics/public-traffic-sources.json").read_text(encoding="utf-8"))["repositories"])
         for snapshot in data["snapshots"]:
-            self.assertTrue(set(snapshot["repositories"]).issubset(policy_sources))
+            self.assertTrue(set(snapshot["repositories"]).issubset(privacy.permitted_history_sources(tuple(policy_sources))))
             for project in status["projects"]:
                 if project.get("auth") == "private":
                     self.assertNotIn(project["repository"], snapshot["repositories"])

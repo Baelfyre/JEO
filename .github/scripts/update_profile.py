@@ -166,9 +166,14 @@ def _refresh_projects(status: dict[str, Any]) -> None:
         try:
             token = _token_for(project)
             pio = _fetch_repo_json(repository, path, token=token)
-            _validate_pio(pio, expected_project)
+            accepted = project.get("accepted_source_names", [expected_project])
+            if not isinstance(accepted, list) or not all(isinstance(n, str) and n for n in accepted):
+                raise ValueError(f"{repository} invalid accepted source names")
+            if pio.get("project") not in accepted:
+                raise ValueError(f"{repository} unexpected PIO project identity")
+            _validate_pio(pio, pio["project"])
             pio = _apply_disclosure_override(pio, project)
-            _validate_pio(pio, expected_project)
+            _validate_pio(pio, pio["project"])
         except urllib.error.HTTPError as exc:
             if project.get("auth") == "private" and PRIVATE_TOKEN and exc.code in (401, 403, 404):
                 raise RuntimeError(
@@ -196,82 +201,77 @@ def _refresh_projects(status: dict[str, Any]) -> None:
         project["fallback"] = pio
 
 
+CATEGORIES = ("AI development", "Applications", "Data tools", "Reference catalogs", "Research")
+
+
+def _profile_view(project: dict[str, Any]) -> dict[str, Any]:
+    """Apply profile-local presentation without changing the source PIO identity."""
+    pio = dict(project["fallback"])
+    presentation = project.get("presentation", {})
+    if not isinstance(presentation, dict) or not set(presentation).issubset({"name", "url", "summary", "status", "next"}):
+        raise ValueError("invalid profile presentation")
+    for key, value in presentation.items():
+        if key == "url":
+            if value is not None and (not isinstance(value, str) or not value.startswith("https://")):
+                raise ValueError("presentation url must be null or HTTPS")
+        elif not isinstance(value, str) or not value.strip():
+            raise ValueError(f"presentation {key} must be non-empty")
+        pio["project" if key == "name" else key] = value
+    return pio
+
+
+def _grouped_projects(status: dict[str, Any]):
+    projects = status["projects"] + status.get("curated_projects", [])
+    for project in projects:
+        if project.get("category") not in CATEGORIES:
+            raise ValueError(f"invalid project category: {project.get('id')}")
+        _validate_pio(project["fallback"], project["fallback"]["project"])
+        _profile_view(project)
+    for project in status.get("curated_projects", []):
+        source = project.get("source")
+        if not isinstance(source, str) or not source.startswith("https://") or source != project["fallback"].get("url"):
+            raise ValueError("curated project source must match its public HTTPS link")
+    for category in CATEGORIES:
+        group = [p for p in projects if p["category"] == category]
+        if group:
+            yield category, group
+
+
 def _render_project_name(pio: dict[str, Any]) -> str:
     name = str(pio["project"])
     url = pio.get("url")
-    if isinstance(url, str) and url:
+    if isinstance(url, str) and url.startswith("https://"):
         return f"[{name}]({url})"
     return name
 
 
-def _render_feature_title(pio: dict[str, Any]) -> str:
-    name = html.escape(str(pio["project"]))
-    url = pio.get("url")
-    if isinstance(url, str) and url.startswith("https://"):
-        return f'<strong><a href="{html.escape(url, quote=True)}">{name}</a></strong>'
-    return f"<strong>{name}</strong>"
-
-
 def _render_featured_projects(status: dict[str, Any]) -> str:
-    cards: list[tuple[str, str]] = []
-    for project in status["projects"]:
-        pio = project["fallback"]
-        if pio.get("featured") is not True:
+    lines = []
+    for category, projects in _grouped_projects(status):
+        featured = [p for p in projects if p["fallback"].get("featured") is True]
+        if not featured:
             continue
-        cards.append(
-            (
-                _render_feature_title(pio),
-                html.escape(str(pio["summary"])),
-            )
-        )
-
-    lines = ["<table>"]
-    for index in range(0, len(cards), 2):
-        row = cards[index : index + 2]
-        lines.append("<tr>")
-        for title, summary in row:
-            if len(row) == 1:
-                lines.extend(
-                    [
-                        '  <td colspan="2" valign="top" align="center">',
-                        f"    {title}<br>",
-                        f"    <sub>{summary}</sub>",
-                        "  </td>",
-                    ]
-                )
-            else:
-                lines.extend(
-                    [
-                        '  <td width="50%" valign="top">',
-                        f"    {title}<br>",
-                        f"    <sub>{summary}</sub>",
-                        "  </td>",
-                    ]
-                )
-        lines.append("</tr>")
-    lines.append("</table>")
-    return "\n".join(lines)
+        lines.extend([f"### {category}", ""])
+        for project in featured:
+            pio = _profile_view(project)
+            lines.append(f"- **{_render_project_name(pio)}**. {html.escape(pio['summary'])}")
+        lines.append("")
+    return "\n".join(lines).rstrip()
 
 
-def _render_status_table(status: dict[str, Any]) -> str:
-    lines = [
-        "| Project | Current State | Next Direction |",
-        "| --- | --- | --- |",
-    ]
-    for project in status["projects"]:
-        pio = project["fallback"]
-        lines.append(
-            "| "
-            + " | ".join(
-                [
-                    _render_project_name(pio),
-                    str(pio["status"]).replace("|", r"\|"),
-                    str(pio["next"]).replace("|", r"\|"),
-                ]
-            )
-            + " |"
-        )
-    return "\n".join(lines)
+def _render_status_sections(status: dict[str, Any]) -> str:
+    lines = []
+    for category, projects in _grouped_projects(status):
+        lines.extend([f"### {category}", ""])
+        for project in projects:
+            pio = _profile_view(project)
+            lines.extend([
+                f"- **{_render_project_name(pio)}**",
+                f"  - {pio['status']}",
+                f"  - **Next** {pio['next']}",
+            ])
+        lines.append("")
+    return "\n".join(lines).rstrip()
 
 
 def _replace_block(readme: str, start: str, end: str, body: str) -> str:
@@ -304,7 +304,7 @@ def main() -> int:
         readme,
         project_status["start_marker"],
         project_status["end_marker"],
-        _render_status_table(status),
+        _render_status_sections(status),
     )
 
     STATUS_PATH.write_text(

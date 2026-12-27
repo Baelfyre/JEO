@@ -2,6 +2,6 @@
   "schema_version": "baelfyre.public-traffic-sources.v1",
   "repositories": [
     "Baelfyre/Baelfyre",
-    "Baelfyre/Orchestra"
+    "Baelfyre/Kaos"
   ]
 }
