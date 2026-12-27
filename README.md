@@ -67,7 +67,7 @@ Current systems and experiments across education, software architecture, data, a
 
 <!-- PROJECT_STATUS:START -->
 | Project | Current State | Next Direction |
-| --- | --- |
+| --- | --- | --- |
 | [Sinag](https://sinag-fawn.vercel.app/) | Language-learning MVP scope, learner flows, progress analytics, accessibility requirements, and provenance-aware content validation foundations are defined and under active implementation. | Continue frontend integration, canonical content validation, local progress persistence, sound and visual feedback, and progressive 3D study-buddy exploration. |
 | Orderly | Core business platform capabilities and contextual communications are verified. | Continue governed maintenance and release-readiness work. |
 | CritiQual | CQ16F complete and verified | CQ16G next |
