@@ -20,44 +20,29 @@ I am a BSIT Data Analytics student at Mapúa Malayan Digital College with a back
 Current systems and experiments across education, software architecture, data, automation, governance, assessment, and research-support work.
 
 <!-- FEATURED_PROJECTS:START -->
-<table>
-<tr>
-  <td width="50%" valign="top">
-    <strong><a href="https://sinag-fawn.vercel.app/">Sinag</a></strong><br>
-    <sub>Local-first multilingual learning app for grade-school learners, combining Filipino, English, and Hiligaynon practice with accessible learning flows, parent progress insights, and no feature paywalls.</sub>
-  </td>
-  <td width="50%" valign="top">
-    <strong>Orderly</strong><br>
-    <sub>Brings storefronts, service delivery, orders, appointments, staff, customer feedback, and operational insight into one governed platform built for Philippine MSMEs.</sub>
-  </td>
-</tr>
-<tr>
-  <td width="50%" valign="top">
-    <strong>CritiQual</strong><br>
-    <sub>Research-support system for structured technical quality review and evidence-aware analysis. Detailed academic scope and methodology are intentionally kept private while the work remains in progress.</sub>
-  </td>
-  <td width="50%" valign="top">
-    <strong>SchemaForge</strong><br>
-    <sub>Makes database structure inspectable and transformable locally through deterministic schema analysis, conversion, business logic, and security checks, with AI kept advisory.</sub>
-  </td>
-</tr>
-<tr>
-  <td width="50%" valign="top">
-    <strong><a href="https://github.com/Baelfyre/Orchestra">Orchestra</a></strong><br>
-    <sub>Coordinates AI-assisted development as a governed system of specialist routing, validation, evidence, and human approval rather than an unbounded agent loop.</sub>
-  </td>
-  <td width="50%" valign="top">
-    <strong>TITO PAR</strong><br>
-    <sub>Windows-first, local-first Personal Assistant Runtime built around governed authority, contextual assistance, structured workflows, and a planned Task Intelligence &amp; Tool Orchestrator integration.</sub>
-  </td>
-</tr>
-<tr>
-  <td colspan="2" valign="top" align="center">
-    <strong><a href="https://github.com/Baelfyre/Orchestra-Compliance-Registry">Orchestra Compliance Registry</a></strong><br>
-    <sub>Turns official compliance sources into versioned, machine-readable evidence with provenance, monitoring, and explicit human and legal authority boundaries.</sub>
-  </td>
-</tr>
-</table>
+### AI development
+
+- **[Kontrolled Kaos](https://github.com/Baelfyre/Kaos)**. AI-assisted development with specialist routing, validation, and human review.
+- **TITO PAR**. A Windows-first personal assistant runtime for structured local workflows.
+- **HiveMind Workspace**. Explores local-first AI collaboration with models and workspace data close to the user.
+
+### Applications
+
+- **[Sinag](https://sinag-fawn.vercel.app/)**. Local-first multilingual learning for grade-school learners.
+- **Orderly**. A business platform for Philippine MSMEs, covering orders, services, and operations.
+
+### Data tools
+
+- **SchemaForge**. Local tools for inspecting and transforming database schemas.
+
+### Reference catalogs
+
+- **[Kaos Compliance Registry](https://github.com/Baelfyre/Kaos-Compliance-Registry)**. Versioned, source-backed compliance references for Kaos.
+- **[Kaos UI/UX Registry](https://github.com/Baelfyre/Kaos-Supplemental-UI-UX-Registry)**. A reference catalog for interface design, motion, accessibility, 3D assets, and sound effects.
+
+### Research
+
+- **CritiQual**. Research support for structured technical quality review.
 <!-- FEATURED_PROJECTS:END -->
 
 <details>
@@ -66,15 +51,47 @@ Current systems and experiments across education, software architecture, data, a
 <br>
 
 <!-- PROJECT_STATUS:START -->
-| Project | Current State | Next Direction |
-| --- | --- | --- |
-| [Sinag](https://sinag-fawn.vercel.app/) | Language-learning MVP scope, learner flows, progress analytics, accessibility requirements, and provenance-aware content validation foundations are defined and under active implementation. | Continue frontend integration, canonical content validation, local progress persistence, sound and visual feedback, and progressive 3D study-buddy exploration. |
-| Orderly | Core business platform capabilities and contextual communications are verified. | Continue governed maintenance and release-readiness work. |
-| CritiQual | CQ16F complete and verified | CQ16G next |
-| SchemaForge | Backend B1-B8 verified; frontend workbench integration in progress | Complete remaining frontend workflow integration and integrated local bundle |
-| [Orchestra](https://github.com/Baelfyre/Orchestra) | Latest release: v1.9.0 UIEF; v1.10.0 candidate prepared | Next release: v1.10.0 pending final qualification and human publication approval |
-| TITO PAR | Baseline repair and release requalification are in progress. R0-R8 are canonically resolved through BR5; BR6 addresses release identity, licensing metadata, and documentation truthfulness. | Complete BR6, then BR7 architecture normalization and release requalification before claiming a completed v1.0 release. |
-| [Orchestra Compliance Registry](https://github.com/Baelfyre/Orchestra-Compliance-Registry) | Trusted release registry-v0.4.0; R7.1-R7.9 implemented and Orchestra O7.7 joint conformance complete | Expand source-backed coverage across software development, cybersecurity, data governance, AI, accessibility, and provider/platform requirements |
+### AI development
+
+- **[Kontrolled Kaos](https://github.com/Baelfyre/Kaos)**
+  - v1.14.0 published.
+  - **Next** Maintain specialist routing and reference integration.
+- **TITO PAR**
+  - Baseline repair and release requalification are in progress. R0-R8 are canonically resolved through BR5; BR6 addresses release identity, licensing metadata, and documentation truthfulness.
+  - **Next** Complete BR6, then BR7 architecture normalization and release requalification before claiming a completed v1.0 release.
+- **HiveMind Workspace**
+  - Local-first collaboration and runtime integration are being explored.
+  - **Next** Review the next integration milestone.
+
+### Applications
+
+- **[Sinag](https://sinag-fawn.vercel.app/)**
+  - Language-learning MVP scope, learner flows, progress analytics, accessibility requirements, and provenance-aware content validation foundations are defined and under active implementation.
+  - **Next** Continue frontend integration, canonical content validation, local progress persistence, sound and visual feedback, and progressive 3D study-buddy exploration.
+- **Orderly**
+  - Core business platform capabilities and contextual communications are verified.
+  - **Next** Continue governed maintenance and release-readiness work.
+
+### Data tools
+
+- **SchemaForge**
+  - Backend B1-B8 verified; frontend workbench integration in progress
+  - **Next** Complete remaining frontend workflow integration and integrated local bundle
+
+### Reference catalogs
+
+- **[Kaos Compliance Registry](https://github.com/Baelfyre/Kaos-Compliance-Registry)**
+  - Registry v0.5.0 published. Architecture and 3D catalogs are in main.
+  - **Next** Continue source-backed catalog and Kaos integration checks.
+- **[Kaos UI/UX Registry](https://github.com/Baelfyre/Kaos-Supplemental-UI-UX-Registry)**
+  - The 0.5.0 draft includes references grouped by purpose.
+  - **Next** Apply relevant references to each design task.
+
+### Research
+
+- **CritiQual**
+  - CQ16F complete and verified
+  - **Next** CQ16G next
 <!-- PROJECT_STATUS:END -->
 
 </details>
@@ -140,34 +157,12 @@ I choose tools based on the problem, existing project constraints, and the cost 
 ---
 
 <a id="academic-work"></a>
-## 🎓 Academic & Research Work
+## 🎓 Academic Work
 
-My academic work supports the same broader direction as the portfolio: turning software, data, and research questions into systems that can be inspected, tested, and improved.
-
-<details>
-<summary><strong>MotorPH System Evolution</strong></summary>
-
-<br>
-
-| Course | Focus |
-| --- | --- |
-| MO-IT110 Object-Oriented Programming | Four-person desktop prototype covering payroll, employee workflows, validation, audit-friendly persistence, and layered responsibilities. |
-| MO-IT113 Advanced Object-Oriented Programming | Layered payroll and employee-management system with authentication, RBAC, attendance, leave, overtime, reporting, and persistence. |
-
-Documented MO-IT113 project role: **Database and Backend OOP Logic Analyst**.
-
-</details>
-
-<details>
-<summary><strong>Private Academic Research</strong></summary>
-
-<br>
-
-**CritiQual** supports structured technical quality review and evidence-aware analysis. Public details remain intentionally limited while scope, methodology, evaluation, and academic review are still in progress.
-
-Detailed research questions, datasets, evaluation design, candidate capstone directions, and internal development evidence are intentionally not published here.
-
-</details>
+- **Data Structures and Algorithms**. Practice arrays, linked lists, stacks, and queues using MotorPH inventory examples.
+- **[Machine Learning and Predictive Analytics](https://github.com/Baelfyre/A3101-MLPA-project-Team_Machine_Learner)**. Prepare FinMark data for exploratory analysis and purchase-likelihood modeling.
+- **MotorPH OOP**. Build payroll and employee workflows through desktop and layered database exercises.
+- **CritiQual**. Explore structured technical quality review. Research details remain private while the work is in progress.
 
 ---
 
@@ -198,7 +193,7 @@ For my full CV and professional history, connect with me on [LinkedIn](https://w
 
 **Public repository traffic — rolling 14 days**
 
-Traffic counts below are repository views and clones, **not personal profile visits**. Orchestra is the featured repository; if its traffic is unavailable, the card will show a pending state rather than substitute profile-repository numbers.
+Traffic counts below are repository views and clones, **not personal profile visits**. Kaos is the featured repository; if its traffic is unavailable, the card will show a pending state rather than substitute profile-repository numbers.
 
 <p align="center">
   <img

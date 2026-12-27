@@ -9,13 +9,13 @@ import json
 import sys
 from pathlib import Path
 
-from public_traffic_policy import load_publication_policy, validate_published_dataset
+from public_traffic_policy import HISTORICAL_ALIASES, load_publication_policy, validate_published_dataset
 
 SCHEMA_VERSION = "baelfyre.repository-traffic.v1"
 WINDOW = "rolling_14_days"
 DEFAULT_INPUT = Path("analytics/repository-traffic.json")
 DEFAULT_OUTPUT = Path("assets/profile/portfolio-traffic-card.svg")
-FEATURED_REPOSITORY = "Baelfyre/Orchestra"
+FEATURED_REPOSITORY = "Baelfyre/Kaos"
 
 
 def escape(value: object) -> str:
@@ -60,8 +60,14 @@ def summarize(snapshot: dict) -> dict:
     repositories = snapshot.get("repositories")
     if not isinstance(repositories, dict):
         raise ValueError("latest traffic snapshot repositories must be an object")
-    available = []
+    # Prefer the current name when a snapshot contains both names.
+    normalized = {}
     for repository, metrics in repositories.items():
+        current = HISTORICAL_ALIASES.get(repository, repository)
+        if current not in normalized or repository == current:
+            normalized[current] = metrics
+    available = []
+    for repository, metrics in normalized.items():
         if not isinstance(metrics, dict):
             raise ValueError(f"traffic metrics for {repository} must be an object")
         if metrics.get("status") != "ok":
@@ -79,7 +85,7 @@ def summarize(snapshot: dict) -> dict:
         available.append({"name": str(repository), "views": values[0], "view_uniques": values[1], "clones": values[2]})
     featured = next((item for item in available if item["name"] == FEATURED_REPOSITORY), None)
     return {
-        "tracked": len(repositories),
+        "tracked": len(normalized),
         "available": len(available),
         "total_views": sum(item["views"] for item in available),
         "total_clones": sum(item["clones"] for item in available),
@@ -163,8 +169,8 @@ def populated_svg(summary: dict) -> str:
         share_width = max(0, min(972, round(972 * share)))
     else:
         top_name = FEATURED_REPOSITORY
-        top_line = "Awaiting first Orchestra traffic snapshot"
-        share_label = "Orchestra share pending"
+        top_line = "Awaiting first Kaos traffic snapshot"
+        share_label = "Kaos share pending"
         share_width = 0
 
     values = (

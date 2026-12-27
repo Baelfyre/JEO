@@ -27,6 +27,10 @@
         "status": "Language-learning MVP scope, learner flows, progress analytics, accessibility requirements, and provenance-aware content validation foundations are defined and under active implementation.",
         "next": "Continue frontend integration, canonical content validation, local progress persistence, sound and visual feedback, and progressive 3D study-buddy exploration.",
         "url": "https://sinag-fawn.vercel.app/"
+      },
+      "category": "Applications",
+      "presentation": {
+        "summary": "Local-first multilingual learning for grade-school learners."
       }
     },
     {
@@ -43,6 +47,10 @@
         "status": "Core business platform capabilities and contextual communications are verified.",
         "next": "Continue governed maintenance and release-readiness work.",
         "url": null
+      },
+      "category": "Applications",
+      "presentation": {
+        "summary": "A business platform for Philippine MSMEs, covering orders, services, and operations."
       }
     },
     {
@@ -63,6 +71,10 @@
       "disclosure_override": {
         "summary": "Research-support system for structured technical quality review and evidence-aware analysis. Detailed academic scope and methodology are intentionally kept private while the work remains in progress.",
         "next": "CQ16G next"
+      },
+      "category": "Research",
+      "presentation": {
+        "summary": "Research support for structured technical quality review."
       }
     },
     {
@@ -79,11 +91,15 @@
         "status": "Backend B1-B8 verified; frontend workbench integration in progress",
         "next": "Complete remaining frontend workflow integration and integrated local bundle",
         "url": null
+      },
+      "category": "Data tools",
+      "presentation": {
+        "summary": "Local tools for inspecting and transforming database schemas."
       }
     },
     {
       "id": "orchestra",
-      "repository": "Baelfyre/Orchestra",
+      "repository": "Baelfyre/Kaos",
       "path": "profile-pio.json",
       "auth": "public",
       "authority": "public_presentation_only",
@@ -95,7 +111,20 @@
         "status": "Latest release: v1.9.0 UIEF; v1.10.0 candidate prepared",
         "next": "Next release: v1.10.0 pending final qualification and human publication approval",
         "url": "https://github.com/Baelfyre/Orchestra"
-      }
+      },
+      "category": "AI development",
+      "presentation": {
+        "name": "Kontrolled Kaos",
+        "url": "https://github.com/Baelfyre/Kaos",
+        "status": "v1.14.0 published.",
+        "next": "Maintain specialist routing and reference integration.",
+        "summary": "AI-assisted development with specialist routing, validation, and human review."
+      },
+      "accepted_source_names": [
+        "Orchestra",
+        "Kontrolled Kaos",
+        "Kaos"
+      ]
     },
     {
       "id": "tito-par",
@@ -111,11 +140,15 @@
         "status": "Baseline repair and release requalification are in progress. R0-R8 are canonically resolved through BR5; BR6 addresses release identity, licensing metadata, and documentation truthfulness.",
         "next": "Complete BR6, then BR7 architecture normalization and release requalification before claiming a completed v1.0 release.",
         "url": null
+      },
+      "category": "AI development",
+      "presentation": {
+        "summary": "A Windows-first personal assistant runtime for structured local workflows."
       }
     },
     {
       "id": "orchestra-compliance-registry",
-      "repository": "Baelfyre/Orchestra-Compliance-Registry",
+      "repository": "Baelfyre/Kaos-Compliance-Registry",
       "path": "profile-pio.json",
       "auth": "public",
       "authority": "public_presentation_only",
@@ -127,6 +160,59 @@
         "status": "Trusted release registry-v0.4.0; R7.1-R7.9 implemented and Orchestra O7.7 joint conformance complete",
         "next": "Expand source-backed coverage across software development, cybersecurity, data governance, AI, accessibility, and provider/platform requirements",
         "url": "https://github.com/Baelfyre/Orchestra-Compliance-Registry"
+      },
+      "category": "Reference catalogs",
+      "presentation": {
+        "name": "Kaos Compliance Registry",
+        "url": "https://github.com/Baelfyre/Kaos-Compliance-Registry",
+        "status": "Registry v0.5.0 published. Architecture and 3D catalogs are in main.",
+        "next": "Continue source-backed catalog and Kaos integration checks.",
+        "summary": "Versioned, source-backed compliance references for Kaos."
+      },
+      "accepted_source_names": [
+        "Orchestra Compliance Registry",
+        "Kaos Compliance Registry"
+      ]
+    },
+    {
+      "id": "hivemind",
+      "repository": "Baelfyre/HiveMind_1.0",
+      "path": "profile-pio.json",
+      "auth": "private",
+      "authority": "public_presentation_only",
+      "category": "AI development",
+      "fallback": {
+        "schema_version": "1.0",
+        "project": "HiveMind Workspace",
+        "featured": true,
+        "summary": "Explores local-first AI collaboration with models and workspace data close to the user.",
+        "status": "Local-first collaboration and runtime integration are being explored.",
+        "next": "Review the next integration milestone.",
+        "url": null
+      },
+      "disclosure_override": {
+        "summary": "Explores local-first AI collaboration with models and workspace data close to the user.",
+        "status": "Local-first collaboration and runtime integration are being explored.",
+        "next": "Review the next integration milestone."
+      },
+      "presentation": {
+        "url": null
+      }
+    }
+  ],
+  "curated_projects": [
+    {
+      "id": "kaos-ui-ux",
+      "category": "Reference catalogs",
+      "source": "https://github.com/Baelfyre/Kaos-Supplemental-UI-UX-Registry",
+      "fallback": {
+        "schema_version": "1.0",
+        "project": "Kaos UI/UX Registry",
+        "featured": true,
+        "summary": "A reference catalog for interface design, motion, accessibility, 3D assets, and sound effects.",
+        "status": "The 0.5.0 draft includes references grouped by purpose.",
+        "next": "Apply relevant references to each design task.",
+        "url": "https://github.com/Baelfyre/Kaos-Supplemental-UI-UX-Registry"
       }
     }
   ]

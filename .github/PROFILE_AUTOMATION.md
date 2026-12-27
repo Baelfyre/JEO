@@ -36,11 +36,28 @@ The profile currently reads `profile-pio.json` from:
 - `Baelfyre/Orderly`
 - `Baelfyre/CritiQual`
 - `Baelfyre/SchemaForge`
-- `Baelfyre/Orchestra`
+- `Baelfyre/Kaos`
 - `Baelfyre/TITO_PAR`
-- `Baelfyre/Orchestra-Compliance-Registry`
+- `Baelfyre/Kaos-Compliance-Registry`
+- `Baelfyre/HiveMind_1.0`
 
-Sinag, Orchestra, and Orchestra Compliance Registry are public. The other project repositories are private.
+Sinag, Kaos, and Kaos Compliance Registry are public. The other PIO repositories are private. The UI/UX registry is a reviewed public catalog entry without a PIO.
+
+## Profile presentation
+
+Project entries have a category for the Markdown lists. A profile-local
+`presentation` may set a public display name, link, short summary, status, or next direction.
+Keep these fields brief and verify them against public evidence before updating
+them. They do not change the source PIO or project authority. Review them when
+a project is renamed or a release changes.
+
+`accepted_source_names` allows an explicitly listed source identity during a
+rename. Unlisted identities are rejected. The source repository and PIO remain
+the authority for all fields without a presentation value.
+
+`curated_projects` contains explicitly reviewed public entries for reference
+catalogs without a PIO. Its source links must point to public evidence. These
+entries are maintained manually and are never fetched by the updater.
 
 ## Generated README blocks
 
@@ -58,10 +75,10 @@ and:
 <!-- PROJECT_STATUS:END -->
 ```
 
-The two blocks intentionally serve different editorial roles while sharing the same PIO source:
+The two blocks serve different editorial roles and use the same categorized presentation:
 
-- Featured Projects renders only `project`, `summary`, and optional `url`, so it explains what problem each system exists to solve.
-- Current Project Status renders `status` and `next`, so implementation progress is reported once instead of duplicated in the narrative section.
+- Featured Projects renders a short description and optional link for each project.
+- Current Project Status groups status and next direction by category in a collapsible Markdown section.
 
 Featured Projects must appear before the Tech Stack section so the profile demonstrates systems work before listing tools.
 
