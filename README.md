@@ -1,16 +1,16 @@
 <p align="center">
   <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=230&section=header&text=Hi,%20I'm%20JEO&fontSize=78&animation=none&fontAlignY=38&desc=Data%20Analytics%20|%20Software%20Systems%20|%20Applied%20AI&descAlignY=60"
+    src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=230&section=header&text=Hi,%20I'm%20JEO&fontSize=78&animation=none&fontAlignY=38&desc=Data%20Analytics%20|%20Software%20Systems%20|%20AI-Assisted%20Development&descAlignY=60"
     width="100%"
     alt=""
   />
 </p>
 
-I build software, data, and AI-assisted systems around a recurring question: **how can complex work become easier to understand, verify, and maintain?**
+I build software and data systems with AI-assisted workflows. I focus on making work easier to understand, verify, and maintain through clear plans, documented decisions, and human review.
 
-BSIT Data Analytics student at Mapúa Malayan Digital College with a professional background in legal operations, workflow automation, and systems architecture. My work focuses on building verifiable software, local-first applications, structured data analysis, and governed AI-assisted workflows.
+I am a BSIT Data Analytics student at Mapúa Malayan Digital College with a background in legal operations and technical support. I use that experience to approach development with attention to process, traceability, and the people who use the tools.
 
-[LinkedIn](https://www.linkedin.com/in/ongojames) · [Featured Projects](#featured-projects) · [Current Focus](#current-focus) · [About Me](#about-me) · [Tech Stack](#tech-stack) · [GitHub Activity](#github-activity) · [Connect](#connect)
+[LinkedIn](https://www.linkedin.com/in/ongojames) · [Featured Projects](#featured-projects) · [Development Workflow](#current-focus) · [About Me](#about-me) · [Tools in Context](#tech-stack) · [GitHub Activity](#github-activity) · [Connect](#connect)
 
 ---
 
@@ -67,7 +67,7 @@ Current systems and experiments across education, software architecture, data, a
 
 <!-- PROJECT_STATUS:START -->
 | Project | Current State | Next Direction |
-| --- | --- | --- |
+| --- | --- |
 | [Sinag](https://sinag-fawn.vercel.app/) | Language-learning MVP scope, learner flows, progress analytics, accessibility requirements, and provenance-aware content validation foundations are defined and under active implementation. | Continue frontend integration, canonical content validation, local progress persistence, sound and visual feedback, and progressive 3D study-buddy exploration. |
 | Orderly | Core business platform capabilities and contextual communications are verified. | Continue governed maintenance and release-readiness work. |
 | CritiQual | CQ16F complete and verified | CQ16G next |
@@ -89,12 +89,17 @@ Featured Projects explains why each system exists. Current Project Status report
 ---
 
 <a id="current-focus"></a>
-## 🎯 Current Focus
+## Development Workflow
 
-- **Software & Data Systems**: Application architecture, persistence, relational modeling, analytics, validation, and maintainable system boundaries.
-- **AI-Assisted Development & Governance**: Specialist orchestration, bounded autonomy, validation evidence, traceability, least privilege, and explicit human approval boundaries.
-- **Local-First Tools**: Desktop and browser experiences that keep useful state and core workflows close to the user while remaining portable and inspectable.
-- **Educational Technology**: Accessible, age-appropriate learning systems that combine structured content, feedback, progress analytics, and playful interaction without gating learning.
+I use AI as a collaborator throughout development, with people responsible for decisions and approvals.
+
+1. **Define the problem.** Clarify the user need, scope, constraints, and what success looks like.
+2. **Plan from evidence.** Inspect the existing code and references, compare options, and record the decisions that affect the work.
+3. **Build in small steps.** Give AI tools bounded tasks, review their changes, and keep the implementation aligned with the project.
+4. **Verify the result.** Run relevant tests and checks, review accessibility and security where applicable, and investigate failures before accepting changes.
+5. **Document and improve.** Record results, open questions, and next actions so the next session can pick up from verified state.
+
+My approach continues to evolve as I test tools and learn which practices help each project.
 
 ---
 
@@ -123,49 +128,14 @@ A practical systems thinker who learns deeply, tests ideas in reality, and refin
 ---
 
 <a id="tech-stack"></a>
-## 🛠️ Tech Stack & Skills
+## Tools in Context
 
-### 💻 Core Languages & Frameworks
+I choose tools based on the problem, existing project constraints, and the cost of maintaining the result.
 
-<p>
-  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Tauri-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri" />
-  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-</p>
-
-*Frameworks & GUI:* JavaFX
-
-### 🗄️ Data & Persistence
-
-<p>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="Hibernate" />
-</p>
-
-*Concepts & Architecture:* SQL · Relational Modeling · Local Persistence Architecture · Tableau
-
-### ⚙️ Engineering, Workflow & Tooling
-
-<p>
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Apache Maven" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white" alt="Cloudflare Pages" />
-  <img src="https://img.shields.io/badge/NetBeans-1B6AC6?style=flat-square&logo=apache-netbeans-ide&logoColor=white" alt="Apache NetBeans" />
-  <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white" alt="Figma" />
-  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
-</p>
-
-*Workflow, Tools & AI:* CI/CD · VS Code · PowerShell · Codex
+- Git, GitHub, pull requests, and automated checks support review and traceable changes.
+- Codex and other coding assistants help with planning, implementation, and review. I verify their output against the project and its tests.
+- I select languages, databases, and frameworks to fit the workload, integration needs, and deployment environment.
+- Figma and local development tools support design iteration, inspection, and testing.
 
 ---
 
@@ -179,10 +149,10 @@ My academic work supports the same broader direction as the portfolio: turning s
 
 <br>
 
-| Course | Focus | Stack |
-| --- | --- | --- |
-| MO-IT110 Object-Oriented Programming | Four-person desktop prototype covering payroll, employee workflows, validation, audit-friendly persistence, and layered responsibilities. | Java Swing · CSV-backed persistence |
-| MO-IT113 Advanced Object-Oriented Programming | Layered payroll and employee-management system with authentication, RBAC, attendance, leave, overtime, reporting, and persistence. | JavaFX · Maven · Hibernate/JPA · MySQL |
+| Course | Focus |
+| --- | --- |
+| MO-IT110 Object-Oriented Programming | Four-person desktop prototype covering payroll, employee workflows, validation, audit-friendly persistence, and layered responsibilities. |
+| MO-IT113 Advanced Object-Oriented Programming | Layered payroll and employee-management system with authentication, RBAC, attendance, leave, overtime, reporting, and persistence. |
 
 Documented MO-IT113 project role: **Database and Backend OOP Logic Analyst**.
 
