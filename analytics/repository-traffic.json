@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-27T06:05:29Z",
+  "last_updated": "2026-12-28T07:01:00Z",
   "measurement_note": "Each entry is a GitHub rolling 14-day repository snapshot. Unique counts must not be summed across repositories or snapshots.",
   "schema_version": "baelfyre.repository-traffic.v1",
   "snapshots": [
@@ -2894,6 +2894,34 @@
         }
       },
       "snapshot_date": "2026-12-27"
+    },
+    {
+      "captured_at": "2026-12-28T07:01:00Z",
+      "repositories": {
+        "Baelfyre/Baelfyre": {
+          "clones": {
+            "count": 318,
+            "uniques": 133
+          },
+          "status": "ok",
+          "views": {
+            "count": 2,
+            "uniques": 2
+          }
+        },
+        "Baelfyre/Kaos": {
+          "clones": {
+            "count": 916,
+            "uniques": 277
+          },
+          "status": "ok",
+          "views": {
+            "count": 80,
+            "uniques": 23
+          }
+        }
+      },
+      "snapshot_date": "2026-12-28"
     }
   ],
   "source": "GitHub REST repository traffic API",
